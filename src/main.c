@@ -1,7 +1,7 @@
-#include "notes.h"
+#include "files.h"
 
 int main(void) {
-  printf("Hello, world!\n");
+  new_note("notes/1001.txt", "I peed myself today");
 
   return 0;
 }
