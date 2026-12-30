@@ -4,7 +4,11 @@
 #include <stdio.h>
 
 int main(void) {
-  Note n = parse_note("1|The Stranger|I want to die working on this parser");
+  Note n = {0};
+
+  Parse_Err err = parse_note("", &n);
+  printf("Error code: %d\n", err);
+
   print_note(&n);
 
   return 0;
