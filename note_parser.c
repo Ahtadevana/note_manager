@@ -35,7 +35,7 @@ Parse_Err parse_note(const char *entry, Note *out) {
     return INVALID_ENTRY;
   }
 
-  out->ID = strtol(entry, NULL, 10);
+  out->ID = strtol(id_start, NULL, 10);
 
   out->title.data = first_delim + 1;
   out->title.size = second_delim - out->title.data;

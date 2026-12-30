@@ -6,7 +6,7 @@
 int main(void) {
   Note n = {0};
 
-  Parse_Err err = parse_note("", &n);
+  Parse_Err err = parse_note("ABC123|Title|Consdide", &n);
   printf("Error code: %d\n", err);
 
   print_note(&n);
