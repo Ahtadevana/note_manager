@@ -1,4 +1,6 @@
 #include "string_view.h"
+
+#include <stdio.h>
 #include <string.h>
 
 String_View make_sv(const char *str) {
