@@ -1,31 +1,24 @@
 #include "note_parser.h"
 #include "string_view.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 // TODO: validate entry
+// expected argument: "1|Title|Contents...\n\0" (newline cuz from a txt file)
 Note parse_note(const char *entry) {
+  Note parsed = {0};
   if (entry == NULL)
-    return (Note){0};
+    return parsed;
 
-  int ID = strtol(entry, NULL, 10);
-  const char *title = strchr(entry, '|') + 1;
-  const char *contents = strchr(title, '|') + 1;
+  parsed.ID = strtol(entry, NULL, 10);
 
-  return (Note){
-      .ID = ID,
-
-      .title.data = title,
-      .title.size = (contents - 1) - title,
-
-      .contents.data = contents,
-      .contents.size = strlen(contents),
-  };
+  return parsed;
 }
 
-void print_note(Note *note) {
+void print_note(const Note *note) {
   if (note == NULL) {
     printf("<nil>");
     return;

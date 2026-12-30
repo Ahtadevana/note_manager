@@ -11,6 +11,6 @@ typedef struct {
 
 Note parse_note(const char *entry);
 
-void print_note(Note *note);
+void print_note(const Note *note);
 
 #endif /* ifndef NOTE_PARSER_H */
