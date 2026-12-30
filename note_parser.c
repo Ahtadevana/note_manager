@@ -6,16 +6,44 @@
 #include <stdlib.h>
 #include <string.h>
 
-// TODO: validate entry
 // expected argument: "1|Title|Contents...\n\0" (newline cuz from a txt file)
-Note parse_note(const char *entry) {
-  Note parsed = {0};
-  if (entry == NULL)
-    return parsed;
+Parse_Err parse_note(const char *entry, Note *out) {
+  if (entry == NULL || out == NULL) {
+    return NULL_ARG;
+  }
 
-  parsed.ID = strtol(entry, NULL, 10);
+  const char *id_start = entry;
+  while (!isdigit(*id_start) && *id_start != '|') {
+    if (*(id_start++) == '\0') {
+      return INVALID_ENTRY;
+    }
+  }
+  if (*id_start == '|') {
+    return INVALID_NOTE_ID;
+  }
 
-  return parsed;
+  const char *first_delim = strchr(entry, '|');
+  if (first_delim == NULL) {
+    return INVALID_ENTRY;
+  }
+  if (*(first_delim + 1) == '|') {
+    return INVALID_NOTE_TITLE;
+  }
+
+  const char *second_delim = strchr(first_delim + 1, '|');
+  if (second_delim == NULL) {
+    return INVALID_ENTRY;
+  }
+
+  out->ID = strtol(entry, NULL, 10);
+
+  out->title.data = first_delim + 1;
+  out->title.size = second_delim - out->title.data;
+
+  out->contents.data = second_delim + 1;
+  out->contents.size = strlen(out->contents.data);
+
+  return PARSE_OK;
 }
 
 void print_note(const Note *note) {

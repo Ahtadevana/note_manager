@@ -9,7 +9,15 @@ typedef struct {
   String_View contents;
 } Note;
 
-Note parse_note(const char *entry);
+typedef enum {
+  PARSE_OK = 0,
+  INVALID_ENTRY,
+  INVALID_NOTE_ID,
+  INVALID_NOTE_TITLE,
+  NULL_ARG,
+} Parse_Err;
+
+Parse_Err parse_note(const char *entry, Note *out);
 
 void print_note(const Note *note);
 
