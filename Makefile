@@ -9,7 +9,6 @@ TARGET = app
 
 BUILD_DIR = build/
 SRC_DIR = src/
-INCLUDE_DIR = include/ 
 
 SRC = $(wildcard $(SRC_DIR)*.c)
 OBJ = $(SRC:$(SRC_DIR)%.c=$(BUILD_DIR)%.o)
@@ -17,6 +16,8 @@ OBJ = $(SRC:$(SRC_DIR)%.c=$(BUILD_DIR)%.o)
 DEP = $(OBJ:%.o=%.d)
 
 .PHONY: run debug clean
+
+.DEFAULT_GOAL = $(BUILD_DIR)$(TARGET)
 
 $(BUILD_DIR)$(TARGET): $(OBJ)
 	$(CC) $(LDFLAGS) $^ -o $@
