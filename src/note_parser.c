@@ -12,16 +12,6 @@ Parse_Err parse_note(const char *entry, Note *out) {
     return NULL_ARG;
   }
 
-  const char *id_start = entry;
-  while (!isdigit(*id_start) && *id_start != '|') {
-    if (*(id_start++) == '\0') {
-      return INVALID_ENTRY;
-    }
-  }
-  if (*id_start == '|') {
-    return INVALID_NOTE_ID;
-  }
-
   const char *first_delim = strchr(entry, '|');
   if (first_delim == NULL) {
     return INVALID_ENTRY;
@@ -35,7 +25,12 @@ Parse_Err parse_note(const char *entry, Note *out) {
     return INVALID_ENTRY;
   }
 
-  out->ID = strtol(id_start, NULL, 10);
+  char *endptr = NULL;
+  long parsed_id = strtol(entry, &endptr, 10);
+  if (*endptr != '|') {
+    return INVALID_NOTE_ID;
+  }
+  out->ID = parsed_id;
 
   out->title.data = first_delim + 1;
   out->title.size = second_delim - out->title.data;
